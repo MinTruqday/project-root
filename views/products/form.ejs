@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h2><%= product._id ? "Edit" : "Add" %> Product</h2>
+<form action="<%= product._id ? '/products/' + product._id + '/edit' : '/products' %>" method="POST">
+  <div class="mb-3">
+    <label>Name</label>
+    <input type="text" name="name" class="form-control" value="<%= product.name || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Price</label>
+    <input type="number" step="0.01" name="price" class="form-control" value="<%= product.price || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Quantity</label>
+    <input type="number" name="quantity" class="form-control" value="<%= product.quantity || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Supplier</label>
+    <select name="supplierId" class="form-select" required>
+      <% suppliers.forEach(supplier => { %>
+        <option value="<%= supplier._id %>" <%= product.supplierId && product.supplierId.toString() === supplier._id.toString() ? 'selected' : '' %>><%= supplier.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button class="btn btn-primary"><%= product._id ? "Update" : "Add" %></button>
+  <a href="/products" class="btn btn-secondary">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

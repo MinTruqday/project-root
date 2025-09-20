@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h2>Login</h2>
+<% if (typeof error !== 'undefined') { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+<form method="POST">
+  <div class="mb-3">
+    <label>Username</label>
+    <input type="text" name="username" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Password</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+  <button class="btn btn-primary">Login</button>
+  <a href="/auth/forgot" class="btn btn-link">Forgot password?</a>
+</form>
+<%- include('partials/footer') %>

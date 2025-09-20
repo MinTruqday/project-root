@@ -1,12 +1,12 @@
 const Supplier = require('../models/Supplier');
 
-exports.getAll = async (req, res) => {
+exports.index = async (req, res) => {
   const suppliers = await Supplier.find();
   res.render('suppliers/index', { suppliers });
 };
 
-exports.getNew = (req, res) => {
-  res.render('suppliers/new');
+exports.form = (req, res) => {
+  res.render('suppliers/form', { supplier: {} });
 };
 
 exports.create = async (req, res) => {
@@ -14,9 +14,9 @@ exports.create = async (req, res) => {
   res.redirect('/suppliers');
 };
 
-exports.getEdit = async (req, res) => {
+exports.editForm = async (req, res) => {
   const supplier = await Supplier.findById(req.params.id);
-  res.render('suppliers/edit', { supplier });
+  res.render('suppliers/form', { supplier });
 };
 
 exports.update = async (req, res) => {

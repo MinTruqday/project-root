@@ -1,35 +1,34 @@
 {
-  "name": "mvc-crud-product-supplier",
+  "name": "project-root",
   "version": "1.0.0",
-  "description": "A Node.js MVC application for managing products and suppliers with CRUD operations",
+  "description": "Node.js MVC CRUD app for suppliers and products with authentication, Bootstrap, and Swagger API docs",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js",
-    "seed": "node public/seed.js"
+    "dev": "nodemon app.js"
   },
   "keywords": [
     "nodejs",
     "express",
-    "mvc",
-    "crud",
-    "mongodb",
     "mongoose",
-    "ejs"
+    "crud",
+    "mvc",
+    "swagger",
+    "bootstrap"
   ],
-  "author": "Your Name",
+  "author": "MinTruqday",
   "license": "MIT",
   "dependencies": {
-    "bootstrap": "^5.3.8",
-    "dotenv": "^16.6.1",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2",
-    "mongoose": "^8.18.1",
+    "bcrypt": "^5.1.0",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mongoose": "^7.5.0",
     "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
-  },
-  "type": "commonjs"
+    "nodemon": "^3.0.1"
+  }
 }

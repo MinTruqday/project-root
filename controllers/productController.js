@@ -1,14 +1,19 @@
 const Product = require('../models/Product');
 const Supplier = require('../models/Supplier');
 
-exports.getAll = async (req, res) => {
-  const products = await Product.find().populate('supplierId');
-  res.render('products/index', { products });
+exports.index = async (req, res) => {
+  const { supplier, search } = req.query;
+  let query = {};
+  if (supplier) query.supplierId = supplier;
+  if (search) query.name = new RegExp(search, 'i');
+  const products = await Product.find(query).populate('supplierId');
+  const suppliers = await Supplier.find();
+  res.render('products/index', { products, suppliers, filter: supplier, search });
 };
 
-exports.getNew = async (req, res) => {
+exports.form = async (req, res) => {
   const suppliers = await Supplier.find();
-  res.render('products/new', { suppliers });
+  res.render('products/form', { product: {}, suppliers });
 };
 
 exports.create = async (req, res) => {
@@ -16,10 +21,10 @@ exports.create = async (req, res) => {
   res.redirect('/products');
 };
 
-exports.getEdit = async (req, res) => {
+exports.editForm = async (req, res) => {
   const product = await Product.findById(req.params.id);
   const suppliers = await Supplier.find();
-  res.render('products/edit', { product, suppliers });
+  res.render('products/form', { product, suppliers });
 };
 
 exports.update = async (req, res) => {

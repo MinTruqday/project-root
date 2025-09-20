@@ -1,12 +1,29 @@
 <%- include('../partials/header') %>
 <h2>Products</h2>
+<form method="GET" class="row g-2 mb-3">
+  <div class="col-auto">
+    <select name="supplier" class="form-select">
+      <option value="">All Suppliers</option>
+      <% suppliers.forEach(supplier => { %>
+        <option value="<%= supplier._id %>" <%= filter == supplier._id ? 'selected' : '' %>><%= supplier.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-auto">
+    <input type="text" name="search" class="form-control" placeholder="Search by name" value="<%= search || '' %>">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">Filter</button>
+    <a href="/products" class="btn btn-secondary">Reset</a>
+  </div>
+</form>
 <a href="/products/new" class="btn btn-primary mb-2">Add Product</a>
 <table class="table table-bordered">
   <thead>
     <tr>
       <th>Name</th>
-      <th>Address</th>
-      <th>Phone</th>
+      <th>Price</th>
+      <th>Quantity</th>
       <th>Supplier</th>
       <th>Actions</th>
     </tr>
@@ -15,8 +32,8 @@
     <% products.forEach(product => { %>
       <tr>
         <td><%= product.name %></td>
-        <td><%= product.address %></td>
-        <td><%= product.phone %></td>
+        <td><%= product.price %></td>
+        <td><%= product.quantity %></td>
         <td><%= product.supplierId ? product.supplierId.name : '' %></td>
         <td>
           <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
